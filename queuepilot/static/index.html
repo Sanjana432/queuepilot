@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#162d29">
+  <title>QueuePilot · Campus desk staffing</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <a href="/" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> QueuePilot</a>
+    <span class="slug">CAMPUS IT HELP DESK</span>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">Staff the rush.</h1>
+        <p>Replay the same walk-ins under two staffing plans to see who gets helped and how long they wait.</p>
+      </div>
+      <div class="hours-stamp"><span>DESK HOURS</span><strong>09:00–17:00</strong></div>
+    </section>
+
+    <div class="workbench">
+      <form id="settings" class="plans">
+        <h2>Staffing plans</h2>
+        <div class="inputs">
+          <label>Workload
+            <select id="scenario">
+              <option value="semester">Semester rush</option>
+              <option value="quiet">Quiet day</option>
+              <option value="outage">Campus outage</option>
+            </select>
+          </label>
+          <label>Replay seed
+            <input id="seed" type="number" min="0" max="4294967295" value="42" required>
+          </label>
+          <label>Target (min)
+            <input id="sla" type="number" min="1" max="120" value="15" required>
+          </label>
+        </div>
+        <table class="shift-table">
+          <caption>Counters open by shift</caption>
+          <thead><tr><th>Shift</th><th>Baseline</th><th>Candidate</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">09:00–11:00</th><td><input class="baseline" type="number" min="0" max="12" value="2" aria-label="Baseline counters 09:00 to 11:00" required></td><td><input class="candidate" type="number" min="0" max="12" value="1" aria-label="Candidate counters 09:00 to 11:00" required></td></tr>
+            <tr><th scope="row">11:00–13:00</th><td><input class="baseline" type="number" min="0" max="12" value="2" aria-label="Baseline counters 11:00 to 13:00" required></td><td><input class="candidate" type="number" min="0" max="12" value="3" aria-label="Candidate counters 11:00 to 13:00" required></td></tr>
+            <tr><th scope="row">13:00–15:00</th><td><input class="baseline" type="number" min="0" max="12" value="2" aria-label="Baseline counters 13:00 to 15:00" required></td><td><input class="candidate" type="number" min="0" max="12" value="3" aria-label="Candidate counters 13:00 to 15:00" required></td></tr>
+            <tr><th scope="row">15:00–17:00</th><td><input class="baseline" type="number" min="0" max="12" value="2" aria-label="Baseline counters 15:00 to 17:00" required></td><td><input class="candidate" type="number" min="0" max="12" value="1" aria-label="Candidate counters 15:00 to 17:00" required></td></tr>
+          </tbody>
+        </table>
+        <div class="buttons">
+          <button id="run" type="submit">Compare plans <span aria-hidden="true">↗</span></button>
+          <button id="download" type="button" disabled>Export JSON</button>
+        </div>
+        <p id="status" role="status">Loading the demo day…</p>
+      </form>
+      <section class="profile" aria-labelledby="profile-title">
+        <div class="profile-head"><h2 id="profile-title">Waits across the day</h2><span id="arrival-count"></span></div>
+        <p class="chart-note" id="chart-description">90th-percentile wait by half-hour of arrival, for tickets served.</p>
+        <div class="legend"><span>Baseline</span><span>Candidate</span><span>Wait target</span></div>
+        <canvas id="chart" aria-hidden="true"></canvas>
+        <details id="data" hidden>
+          <summary>View half-hour data</summary>
+          <div class="data-table">
+            <table><caption>Half-hour arrival counts and P90 wait in minutes</caption>
+              <thead><tr><th>Time</th><th>Arrivals</th><th>Baseline</th><th>Candidate</th></tr></thead>
+              <tbody id="buckets"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+    </div>
+    <section id="outcomes" class="outcomes" aria-labelledby="outcomes-title" hidden>
+      <h2 id="outcomes-title">Daily outcomes</h2>
+      <table><caption>Both plans use the same arrivals</caption>
+        <thead><tr><th>Metric</th><th>Baseline</th><th>Candidate</th><th>Change</th></tr></thead>
+        <tbody id="metrics"></tbody>
+      </table>
+      <p class="footnote">Waits count tickets served. The wait target counts every arrival. Cost assumes ₹220 per scheduled counter-hour.</p>
+    </section>
+  </main>
+</body>
+</html>
