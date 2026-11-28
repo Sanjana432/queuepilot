@@ -10,12 +10,12 @@ Requires Python 3.11 or newer. Run from this folder. The simulator uses the Pyth
 python -m queuepilot serve
 ```
 
-Open [the QueuePilot dashboard](http://127.0.0.1:8141). Compare the baseline of two counters all day with the candidate plan that moves staff to the middle of the day. Both plans schedule 16 staff-hours. Expand **View half-hour data** to see which arrival windows improved, or export the full result as JSON.
+Open [the QueuePilot dashboard](http://127.0.0.1:8141). Use the counter controls or a candidate preset to change either schedule. The setup shows whether both plans use the same scheduled hours before you run the comparison. The initial plans each use 16 staff-hours. After a run, use **Inspect a window** to see how many people arrived, were served, and met the wait target. Export the full result as JSON from the results pane.
 
 ### Two-minute demo
 
 1. The opening run replays a semester rush with seed 42. The candidate serves 9 more tickets and cuts served-ticket P90 wait by 3.13 minutes. The share of all arrivals served within 15 minutes falls by 5.51 percentage points.
-2. Set the seed to 32 and compare again. The same plan serves a larger share within the wait target on that modeled day. Explain why a schedule should be checked over many possible days before rollout.
+2. Expand **Replay settings**, set the seed to 32, and compare again. The same plan serves a larger share within the wait target on that modeled day. Explain why a schedule should be checked over many possible days before rollout.
 3. Change the workload to **Campus outage** and see whether the same allocation still meets your goal. Try closing all candidate counters to see missing wait data distinguished from a wait of zero minutes.
 
 ## Replay a day or run an experiment

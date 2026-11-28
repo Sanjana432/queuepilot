@@ -3,83 +3,124 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#162d29">
-  <title>QueuePilot · Campus desk staffing</title>
+  <meta name="theme-color" content="#f3efe5">
+  <title>QueuePilot · Help desk planner</title>
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#schedule">Skip to schedule setup</a>
   <header class="mast">
-    <a href="/" class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> QueuePilot</a>
-    <span class="slug">CAMPUS IT HELP DESK</span>
+    <div class="mast-inner">
+      <a href="/" class="brand">
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i></span> QueuePilot
+      </a>
+      <nav aria-label="Planner">
+        <a href="#schedule">Schedule</a>
+        <a href="#results" id="results-link" hidden>Results</a>
+      </nav>
+    </div>
   </header>
   <main>
     <section class="intro" aria-labelledby="title">
       <div>
-        <h1 id="title">Staff the rush.</h1>
-        <p>Replay the same walk-ins under two staffing plans to see who gets helped and how long they wait.</p>
+        <p class="eyebrow">Campus IT help desk</p>
+        <h1 id="title">Plan for the rush.</h1>
+        <p class="intro-copy">See how two counter schedules handle the same walk-in day.</p>
       </div>
-      <div class="hours-stamp"><span>DESK HOURS</span><strong>09:00–17:00</strong></div>
+      <div class="service-day"><span>Desk hours</span><strong>09:00–17:00</strong><span>Four 2-hour shifts</span></div>
     </section>
 
-    <div class="workbench">
-      <form id="settings" class="plans">
-        <h2>Staffing plans</h2>
-        <div class="inputs">
-          <label>Workload
-            <select id="scenario">
-              <option value="semester">Semester rush</option>
-              <option value="quiet">Quiet day</option>
-              <option value="outage">Campus outage</option>
-            </select>
-          </label>
-          <label>Replay seed
-            <input id="seed" type="number" min="0" max="4294967295" value="42" required>
-          </label>
-          <label>Target (min)
-            <input id="sla" type="number" min="1" max="120" value="15" required>
-          </label>
-        </div>
-        <table class="shift-table">
-          <caption>Counters open by shift</caption>
-          <thead><tr><th>Shift</th><th>Baseline</th><th>Candidate</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">09:00–11:00</th><td><input class="baseline" type="number" min="0" max="12" value="2" aria-label="Baseline counters 09:00 to 11:00" required></td><td><input class="candidate" type="number" min="0" max="12" value="1" aria-label="Candidate counters 09:00 to 11:00" required></td></tr>
-            <tr><th scope="row">11:00–13:00</th><td><input class="baseline" type="number" min="0" max="12" value="2" aria-label="Baseline counters 11:00 to 13:00" required></td><td><input class="candidate" type="number" min="0" max="12" value="3" aria-label="Candidate counters 11:00 to 13:00" required></td></tr>
-            <tr><th scope="row">13:00–15:00</th><td><input class="baseline" type="number" min="0" max="12" value="2" aria-label="Baseline counters 13:00 to 15:00" required></td><td><input class="candidate" type="number" min="0" max="12" value="3" aria-label="Candidate counters 13:00 to 15:00" required></td></tr>
-            <tr><th scope="row">15:00–17:00</th><td><input class="baseline" type="number" min="0" max="12" value="2" aria-label="Baseline counters 15:00 to 17:00" required></td><td><input class="candidate" type="number" min="0" max="12" value="1" aria-label="Candidate counters 15:00 to 17:00" required></td></tr>
-          </tbody>
-        </table>
-        <div class="buttons">
-          <button id="run" type="submit">Compare plans <span aria-hidden="true">↗</span></button>
-          <button id="download" type="button" disabled>Export JSON</button>
-        </div>
-        <p id="status" role="status">Loading the demo day…</p>
+    <div class="workspace">
+      <form id="settings">
+        <section id="schedule" class="card plans" aria-labelledby="schedule-heading">
+          <header class="card-head">
+            <div><h2 id="schedule-heading">Build your comparison</h2><p>Set the workload, then adjust counters by shift.</p></div>
+          </header>
+          <div class="inputs">
+            <label>Workload
+              <select id="scenario">
+                <option value="semester">Semester rush</option>
+                <option value="quiet">Quiet day</option>
+                <option value="outage">Campus outage</option>
+              </select>
+            </label>
+            <label>Wait target <span class="unit">min</span>
+              <input id="sla" type="number" min="1" max="120" value="15" required>
+            </label>
+          </div>
+          <p id="workload-note" class="workload-note">Midday walk-ins peak during semester setup.</p>
+
+          <div class="plan-top">
+            <h3>Counters per shift</h3>
+            <button id="reset" type="button" class="quiet-button">Reset plans</button>
+          </div>
+          <table class="shift-table">
+            <thead><tr><th scope="col">Shift</th><th scope="col"><span class="plan-key before-key"></span>Baseline</th><th scope="col"><span class="plan-key after-key"></span>Candidate</th></tr></thead>
+            <tbody id="shift-inputs"></tbody>
+          </table>
+          <div class="presets" aria-label="Candidate schedule presets">
+            <button class="preset" type="button" data-plan="midday">Midday focus</button>
+            <button class="preset" type="button" data-plan="extra">Peak boost</button>
+            <button class="preset" type="button" data-plan="match">Match baseline</button>
+          </div>
+          <div id="staffing-budget" class="budget" aria-live="polite">
+            <strong id="budget-title">Same scheduled hours</strong>
+            <span id="budget-value">16 staff-hours per plan</span>
+          </div>
+
+          <details class="replay">
+            <summary>Replay settings</summary>
+            <label>Replay seed<input id="seed" type="number" min="0" max="4294967295" value="42" required></label>
+            <p>Reuse a seed to reproduce the same modeled arrivals.</p>
+          </details>
+          <div class="run-footer">
+            <button id="run" class="primary" type="submit">Compare plans <span aria-hidden="true">→</span></button>
+            <p id="status" role="status">Loading the demo day…</p>
+          </div>
+        </section>
       </form>
-      <section class="profile" aria-labelledby="profile-title">
-        <div class="profile-head"><h2 id="profile-title">Waits across the day</h2><span id="arrival-count"></span></div>
-        <p class="chart-note" id="chart-description">90th-percentile wait by half-hour of arrival, for tickets served.</p>
-        <div class="legend"><span>Baseline</span><span>Candidate</span><span>Wait target</span></div>
-        <canvas id="chart" aria-hidden="true"></canvas>
-        <details id="data" hidden>
-          <summary>View half-hour data</summary>
-          <div class="data-table">
-            <table><caption>Half-hour arrival counts and P90 wait in minutes</caption>
-              <thead><tr><th>Time</th><th>Arrivals</th><th>Baseline</th><th>Candidate</th></tr></thead>
-              <tbody id="buckets"></tbody>
+
+      <section id="results" aria-labelledby="results-title" class="results" hidden>
+        <div class="results-head">
+          <div><h2 id="results-title">Comparison results</h2><p id="result-context"></p></div>
+          <button id="download" class="outline" type="button" disabled>Export JSON <span aria-hidden="true">↓</span></button>
+        </div>
+        <p id="stale-note" class="stale-note" hidden>Showing the last run. Compare again to apply your schedule edits.</p>
+        <div id="result-insight" class="insight"></div>
+        <dl id="highlights" class="highlights"></dl>
+
+        <section class="card profile" aria-labelledby="profile-title">
+          <div class="profile-head"><div><h3 id="profile-title">Waits across the day</h3><p>Time within which 90% of served walk-ins were helped, by arrival window.</p></div></div>
+          <div class="legend"><span>Baseline</span><span>Candidate</span><span>Wait target</span></div>
+          <canvas id="chart" aria-hidden="true"></canvas>
+          <div class="inspect">
+            <label>Inspect a window <select id="period"></select></label>
+            <span id="period-result" aria-live="polite"></span>
+          </div>
+          <details id="data">
+            <summary>View half-hour data</summary>
+            <div class="table-scroll" tabindex="0" aria-label="Wait times by arrival window">
+              <table><caption>Arrivals and P90 wait in minutes</caption>
+                <thead><tr><th scope="col">Arrival</th><th scope="col">Walk-ins</th><th scope="col">Baseline</th><th scope="col">Candidate</th></tr></thead>
+                <tbody id="buckets"></tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+        <details id="outcomes" class="card outcomes">
+          <summary>All daily outcomes</summary>
+          <div class="table-scroll" tabindex="0" aria-label="Full metrics comparison">
+            <table><caption>Both plans handle the same modeled arrivals</caption>
+              <thead><tr><th scope="col">Metric</th><th scope="col">Baseline</th><th scope="col">Candidate</th><th scope="col">Change</th></tr></thead>
+              <tbody id="metrics"></tbody>
             </table>
           </div>
+          <p class="footnote">The wait target counts all arrivals. Average and P90 waits count only walk-ins served. Cost assumes ₹220 per scheduled counter-hour.</p>
         </details>
       </section>
     </div>
-    <section id="outcomes" class="outcomes" aria-labelledby="outcomes-title" hidden>
-      <h2 id="outcomes-title">Daily outcomes</h2>
-      <table><caption>Both plans use the same arrivals</caption>
-        <thead><tr><th>Metric</th><th>Baseline</th><th>Candidate</th><th>Change</th></tr></thead>
-        <tbody id="metrics"></tbody>
-      </table>
-      <p class="footnote">Waits count tickets served. The wait target counts every arrival. Cost assumes ₹220 per scheduled counter-hour.</p>
-    </section>
+    <noscript><p>Enable JavaScript to edit and compare schedules in the dashboard.</p></noscript>
   </main>
 </body>
 </html>
