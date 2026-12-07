@@ -330,6 +330,7 @@ async function compare(event) {
   if (busy) return;
   busy = true;
   run.disabled = true;
+  byId("results").setAttribute("aria-busy", "true");
   status.textContent = "Replaying the same walk-ins…";
   status.dataset.error = "false";
   const body = JSON.stringify(readConfig());
@@ -354,6 +355,7 @@ async function compare(event) {
   } finally {
     busy = false;
     run.disabled = false;
+    byId("results").setAttribute("aria-busy", "false");
   }
 }
 

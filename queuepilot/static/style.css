@@ -1,8 +1,8 @@
 * { box-sizing: border-box; }
 :root {
   color-scheme: light;
-  --paper: #f3efe5; --white: #fffdf7; --ink: #182c27; --muted: #4b5c54;
-  --line: #cecdbd; --aloe: #e7eddb; --olive: #34654f; --pine: #16382e;
+  --paper: #f4f7f2; --white: #fffefa; --ink: #182c27; --muted: #4b5c54;
+  --line: #d6ded4; --aloe: #e7eddb; --olive: #34654f; --pine: #16382e;
   --orchid: #694785; --lilac: #eee7f6; --gold: #f6e1a6; --rust: #8b331a;
   --mono: ui-monospace, "Cascadia Mono", monospace;
   color: var(--ink); background: var(--paper); font: 16px/1.52 system-ui, sans-serif;
@@ -28,11 +28,10 @@ nav a { color: var(--muted); padding: 7px 10px; border-radius: 6px; font-size: .
 nav a:hover { color: var(--ink); background: var(--aloe); }
 main { width: min(1260px,calc(100% - 40px)); margin: auto; padding: 25px 0 42px; }
 .intro { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 23px; }
-.eyebrow, .service-day span, .unit { font: 650 .75rem/1.4 var(--mono); }
-.eyebrow { letter-spacing: .065em; text-transform: uppercase; color: var(--olive); margin-bottom: 7px; }
-h1 { font-size: clamp(2.55rem,5.3vw,4.9rem); line-height: .98; font-weight: 825; letter-spacing: -.083em; }
+.service-day span, .unit { font: 650 .75rem/1.4 var(--mono); }
+h1 { font-size: clamp(2rem,4.8vw,3.65rem); line-height: 1.04; font-weight: 780; letter-spacing: -.06em; }
 .intro-copy { color: var(--muted); font-size: clamp(.93rem,1.5vw,1.08rem); margin-top: 10px; }
-.service-day { display: grid; grid-template-columns: auto; gap: 1px; border-left: 3px solid var(--olive); align-items: center; padding-left: 14px; white-space: nowrap; }
+.service-day { display: grid; grid-template-columns: auto; gap: 1px; border-left: 3px solid var(--olive); align-items: center; padding-left: 12px; white-space: nowrap; }
 .service-day strong { font-size: 1.25rem; letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
 .service-day span { color: var(--muted); }
 .workspace { display: grid; grid-template-columns: minmax(348px,.76fr) minmax(0,1.24fr); gap: clamp(14px,2vw,25px); align-items: start; }
@@ -147,4 +146,8 @@ canvas { display: block; width: 100%; height: clamp(185px,23vw,247px); }
   nav a { padding-inline: 5px; }
   .counter { grid-template-columns: 22px minmax(17px,1fr) 22px; }
   .highlights { grid-template-columns: 1fr; }
+}
+.preset:hover, .outline:hover:not(:disabled) { border-color: #acb9a6; }
+@media (prefers-reduced-motion: no-preference) {
+  button, nav a { transition: background-color .16s,border-color .16s; }
 }

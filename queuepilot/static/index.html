@@ -24,16 +24,15 @@
   <main>
     <section class="intro" aria-labelledby="title">
       <div>
-        <p class="eyebrow">Campus IT help desk</p>
-        <h1 id="title">Plan for the rush.</h1>
-        <p class="intro-copy">See how two counter schedules handle the same walk-in day.</p>
+        <h1 id="title">Help desk staffing planner</h1>
+        <p class="intro-copy">Compare how two schedules affect waits and capacity for the same walk-in day.</p>
       </div>
       <div class="service-day"><span>Desk hours</span><strong>09:00–17:00</strong><span>Four 2-hour shifts</span></div>
     </section>
 
     <div class="workspace">
       <form id="settings">
-        <section id="schedule" class="card plans" aria-labelledby="schedule-heading">
+        <section id="schedule" class="card plans" aria-labelledby="schedule-heading" tabindex="-1">
           <header class="card-head">
             <div><h2 id="schedule-heading">Build your comparison</h2><p>Set the workload, then adjust counters by shift.</p></div>
           </header>
@@ -81,7 +80,7 @@
         </section>
       </form>
 
-      <section id="results" aria-labelledby="results-title" class="results" hidden>
+      <section id="results" aria-labelledby="results-title" class="results" aria-busy="false" hidden>
         <div class="results-head">
           <div><h2 id="results-title">Comparison results</h2><p id="result-context"></p></div>
           <button id="download" class="outline" type="button" disabled>Export JSON <span aria-hidden="true">↓</span></button>

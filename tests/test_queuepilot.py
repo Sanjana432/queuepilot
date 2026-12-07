@@ -86,7 +86,7 @@ class WorkshopTests(unittest.TestCase):
                 conn.request("GET", "/")
                 page = conn.getresponse()
                 self.assertEqual(page.status, 200)
-                self.assertIn(b"Plan for the rush.", page.read())
+                self.assertIn(b"Help desk staffing planner", page.read())
                 conn.request("POST", "/api/compare", body=json.dumps({"candidate": [0, 0, 0, 0]}))
                 response = conn.getresponse()
                 self.assertEqual(response.status, 200)
