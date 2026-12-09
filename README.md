@@ -49,3 +49,5 @@ arrival,service_minutes,patience_minutes
 The experiment runs both plans on the same inputs for each day and bootstraps whole paired days to estimate a 95% interval for the mean change in the share served within the target. For the bundled semester profile over 50 days starting at seed 42, the modeled change is +12.87 percentage points with a 9.80 to 15.93 interval. The interval describes variation under the synthetic model.
 
 A follow-up study could use held-out campus help desk days to test whether time-varying staffing improves wait targets at equal scheduled hours. Fit arrival and service distributions on earlier days, vary patience assumptions, and report both service outcomes and operating costs by day and time window. [Guidelines for Using Common Random Numbers](https://business.columbia.edu/sites/default/files-efs/pubfiles/4261/glasserman_yao_guidelines.pdf)
+
+[Engineering walkthrough](ENGINEERING.md) covers a reproducible comparison, the expected evidence, and the model boundary.
